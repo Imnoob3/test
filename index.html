@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samip Chapagain - Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <div class="theme-switch-wrapper">
+    <label class="theme-switch" for="darkModeToggle">
+      <input type="checkbox" id="darkModeToggle" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1>Hi, I'm Samip Chapagain</h1>
+      <p>Web Developer & Designer</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <div class="container">
+      <div class="nav-links">
+        <a href="index.html" class="nav-item active">Home</a>
+         <a href="support.html" class="nav-item">Support</a>
+         <a href="love.html" class="nav-item">Love Calculator</a>
+         <a href="templates.html" class="nav-item">Templates</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- About Section -->
+    <section class="about">
+      <h2>About Me</h2>
+      <p>I'm a <span class="typing"></span></p>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects">
+      <h2>My Work</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-header">
+            <h3>💕 Love Calculator</h3>
+            <span class="project-badge">Featured</span>
+          </div>
+          <div class="project-content">
+            <p class="project-description">
+              A beautiful and interactive love compatibility calculator with stunning dark mode design, 
+              animated effects, and a sophisticated algorithm that analyzes name compatibility.
+            </p>
+            <div class="project-features">
+              <h4>✨ Key Features:</h4>
+              <ul>
+                <li>Dark mode with glass morphism effects</li>
+                <li>7-second dramatic loading animation</li>
+                <li>Floating hearts and snow effects</li>
+                <li>Responsive design for all devices</li>
+                <li>Advanced love calculation algorithm</li>
+                <li>Beautiful hover effects and animations</li>
+              </ul>
+            </div>
+            <div class="project-tech">
+              <h4>🛠️ Technologies Used:</h4>
+              <div class="tech-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Glass Morphism</span>
+                <span class="tech-tag">CSS Animations</span>
+                <span class="tech-tag">Responsive Design</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="love.html" class="project-btn primary">
+                <i class="fas fa-heart"></i> Try Love Calculator
+              </a>
+              <a href="love.html" class="project-btn secondary">
+                <i class="fas fa-eye"></i> View Project
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-card">
+          <div class="project-header">
+            <h3>🚀 Portfolio Website</h3>
+            <span class="project-badge">Latest</span>
+          </div>
+          <div class="project-content">
+            <p class="project-description">
+              A modern, responsive portfolio website showcasing my skills and projects 
+              with clean design and smooth animations.
+            </p>
+            <div class="project-features">
+              <h4>✨ Key Features:</h4>
+              <ul>
+                <li>Dark/Light theme toggle</li>
+                <li>Responsive navigation</li>
+                <li>Contact form with validation</li>
+                <li>Smooth scroll animations</li>
+                <li>Social media integration</li>
+                <li>Professional design</li>
+              </ul>
+            </div>
+            <div class="project-tech">
+              <h4>🛠️ Technologies Used:</h4>
+              <div class="tech-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">ScrollReveal</span>
+                <span class="tech-tag">Typed.js</span>
+                <span class="tech-tag">Font Awesome</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="index.html" class="project-btn primary">
+                <i class="fas fa-home"></i> View Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" id="name" name="name" placeholder="Your Name" required />
+          <span class="form-error" id="nameError"></span>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" name="email" placeholder="Your Email" required />
+          <span class="form-error" id="emailError"></span>
+        </div>
+        <div class="form-group">
+          <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+          <span class="form-error" id="messageError"></span>
+        </div>
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://youtube.com/@yourchannel" target="_blank" class="social-icon youtube">
+          <i class="fab fa-youtube"></i>
+          <span class="social-name">YouTube</span>
+        </a>
+        <a href="https://tiktok.com/@yourusername" target="_blank" class="social-icon tiktok">
+          <i class="fab fa-tiktok"></i>
+          <span class="social-name">TikTok</span>
+        </a>
+        <a href="https://facebook.com/yourprofile" target="_blank" class="social-icon facebook">
+          <i class="fab fa-facebook"></i>
+          <span class="social-name">Facebook</span>
+        </a>
+      </div>
+      <p>&copy; 2025 Samip Chapagain. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="samip.js"></script>
+</body>
+</html>

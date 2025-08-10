@@ -1,0 +1,14 @@
+{
+  "defaultFont": "FONT_SANS_32_WHITE",
+  "primaryColor": "#ffffff",
+  "secondaryColor": "#ff6b9d",
+  "logoAssetFilename": "",
+  "textPositions": {
+    "name1": { "x": 60, "y": 80 },
+    "name2": { "x": 60, "y": 160 },
+    "loveScore": { "x": 60, "y": 240 },
+    "date": { "x": 60, "y": 320 }
+  }
+}
+
+

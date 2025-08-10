@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Template Detail</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page { max-width: 1100px; margin: 40px auto; padding: 0 16px; }
+    .row { display:flex; gap:24px; flex-wrap:wrap; }
+    .col { flex:1; min-width: 320px; }
+    .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    button, select, input { padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#111; color:#fff; }
+    button.primary { background:#ff6b9d; border:none; }
+    img.preview { max-width: 100%; border-radius: 8px; }
+    .ad-slot { margin: 16px 0; padding: 16px; border: 1px dashed rgba(255,255,255,0.3); border-radius: 8px; text-align:center; opacity:.8; }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="container">
+      <div class="nav-links">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="support.html" class="nav-item">Support</a>
+        <a href="love.html" class="nav-item">Love Calculator</a>
+        <a href="templates.html" class="nav-item active">Templates</a>
+      </div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="row">
+      <div class="col card">
+        <h1 id="tplName">Template</h1>
+        <p id="tplDesc"></p>
+        <div class="ad-slot">Ad space</div>
+        <img id="preview" class="preview" src="" alt="Preview" style="display:none;" />
+      </div>
+      <div class="col card">
+        <h2>Generate</h2>
+        <div style="display:grid; gap:8px;">
+          <input id="name1" placeholder="Name 1" />
+          <input id="name2" placeholder="Name 2" />
+          <input id="loveScore" placeholder="Love Score (0-100)" type="number" />
+          <input id="date" placeholder="Date (optional)" />
+          <div class="row" style="gap:8px;">
+            <select id="preset">
+              <option value="square">1080x1080 (Square)</option>
+              <option value="landscape">1200x628 (Landscape)</option>
+              <option value="story">720x1280 (Story)</option>
+            </select>
+            <select id="format">
+              <option value="png">PNG</option>
+              <option value="jpg">JPG</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button class="primary" id="genBtn"><i class="fas fa-magic"></i> Generate</button>
+            <button id="adBtn"><i class="fas fa-video"></i> Watch Ad (remove watermark)</button>
+            <a id="downloadBtn" class="primary" style="display:none; text-decoration:none;" download><i class="fas fa-download"></i> Download</a>
+            <button id="fbBtn" style="display:none;"><i class="fab fa-facebook"></i> Share</button>
+            <button id="waBtn" style="display:none;"><i class="fab fa-whatsapp"></i> Share</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    let adToken = null;
+    async function loadTemplate() {
+      const resp = await fetch(`/api/templates/${encodeURIComponent(id)}`);
+      const data = await resp.json();
+      if (!resp.ok) { alert(data.error || 'Template not found'); return; }
+      document.getElementById('tplName').textContent = data.template.name;
+      document.getElementById('tplDesc').textContent = data.template.description || '';
+    }
+    async function confirmAd() {
+      const resp = await fetch('/api/ads/confirm', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ adWatched: true }) });
+      const data = await resp.json();
+      if (resp.ok) { adToken = data.adToken; alert('Ad confirmed! Next generation will be without watermark.'); } else { alert(data.error || 'Ad confirm failed'); }
+    }
+    async function generate() {
+      const body = {
+        templateId: id,
+        name1: document.getElementById('name1').value,
+        name2: document.getElementById('name2').value,
+        loveScore: Number(document.getElementById('loveScore').value || 0),
+        date: document.getElementById('date').value,
+        preset: document.getElementById('preset').value,
+        format: document.getElementById('format').value,
+        removeWatermark: !!adToken,
+        adToken,
+      };
+      const resp = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      const data = await resp.json();
+      if (!resp.ok) { alert(data.error || 'Failed to generate'); return; }
+      const imgUrl = data.imageUrl;
+      const preview = document.getElementById('preview');
+      preview.src = imgUrl; preview.style.display = 'block';
+      const dl = document.getElementById('downloadBtn');
+      dl.href = imgUrl; dl.style.display = 'inline-block';
+      const fb = document.getElementById('fbBtn');
+      const wa = document.getElementById('waBtn');
+      fb.onclick = () => {
+        const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(imgUrl)}`;
+        window.open(shareUrl, '_blank', 'width=600,height=400');
+      };
+      wa.onclick = () => {
+        const text = `Check out this template I generated: ${imgUrl}`;
+        const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+        window.open(shareUrl, '_blank');
+      };
+      fb.style.display = 'inline-block';
+      wa.style.display = 'inline-block';
+    }
+    document.getElementById('genBtn').addEventListener('click', generate);
+    document.getElementById('adBtn').addEventListener('click', confirmAd);
+    loadTemplate();
+  </script>
+</body>
+</html>
+
+

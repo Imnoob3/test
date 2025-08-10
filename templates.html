@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templates Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tpl-container { max-width: 1100px; margin: 40px auto; padding: 0 16px; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .tpl-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; }
+    .tpl-card h3 { margin: 0 0 8px; }
+    .tpl-card p { opacity: .85; min-height: 48px; }
+    .tpl-actions { display:flex; gap:8px; }
+    .tpl-actions a { text-decoration:none; padding:8px 12px; border-radius:8px; background:#ff6b9d; color:#fff; }
+    .ad-slot { margin: 24px 0; padding: 16px; border: 1px dashed rgba(255,255,255,0.3); border-radius: 8px; text-align:center; opacity:.8; }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="container">
+      <div class="nav-links">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="support.html" class="nav-item">Support</a>
+        <a href="love.html" class="nav-item">Love Calculator</a>
+        <a href="templates.html" class="nav-item active">Templates</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="tpl-container">
+    <h1>Templates</h1>
+    <div class="ad-slot">Ad space</div>
+    <div id="grid" class="tpl-grid"></div>
+  </main>
+
+  <script>
+    async function loadTemplates() {
+      const resp = await fetch('/api/templates');
+      const data = await resp.json();
+      const grid = document.getElementById('grid');
+      grid.innerHTML = data.templates.map(t => `
+        <div class="tpl-card">
+          <h3>${t.name}</h3>
+          <p>${t.description || ''}</p>
+          <div class="tpl-actions">
+            <a href="template.html?id=${encodeURIComponent(t.id)}"><i class="fas fa-eye"></i> View</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    loadTemplates();
+  </script>
+</body>
+</html>
+
+

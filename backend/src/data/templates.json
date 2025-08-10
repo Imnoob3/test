@@ -1,0 +1,20 @@
+[
+  {
+    "id": "love-classic",
+    "name": "Love Classic",
+    "description": "Romantic layout for love calculator results.",
+    "category": "love",
+    "canvaTemplateId": "",
+    "backgroundAssetFilename": ""
+  },
+  {
+    "id": "birthday-fun",
+    "name": "Birthday Fun",
+    "description": "Bright birthday card style with optional date.",
+    "category": "birthday",
+    "canvaTemplateId": "",
+    "backgroundAssetFilename": ""
+  }
+]
+
+

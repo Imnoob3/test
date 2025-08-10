@@ -1,0 +1,364 @@
+/* ===== SUPPORT PAGE STYLES ===== */
+
+/* Header Styles */
+header {
+    text-align: center;
+    padding: 4rem 2rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 0 0 2rem 2rem;
+    margin-bottom: 3rem;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Navigation Styles */
+.main-nav {
+    background: var(--bg-secondary);
+    padding: 1rem 0;
+    margin-bottom: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--primary-color);
+    background: rgba(76, 175, 80, 0.1);
+}
+
+/* Support Introduction */
+.support-intro {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.support-intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.support-intro p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.support-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.support-list li {
+    background: var(--bg-secondary);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.support-list li:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Ad Section */
+.ad-section {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    padding: 0 2rem;
+}
+
+.ad-section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+.ad-container {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.ad-placeholder {
+    border: 2px dashed var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    background: rgba(76, 175, 80, 0.05);
+}
+
+.ad-placeholder p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin: 0.5rem 0;
+}
+
+.thank-you-message {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.thank-you-message h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.thank-you-message p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Footer Styles */
+footer {
+    background: var(--bg-secondary);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+    border-radius: 2rem 2rem 0 0;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+}
+
+.social-icon:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.social-name {
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.youtube:hover {
+    color: #ff0000;
+}
+
+.tiktok:hover {
+    color: #000000;
+}
+
+.facebook:hover {
+    color: #1877f2;
+}
+
+footer p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large screens */
+@media (min-width: 1200px) {
+    header h1 {
+        font-size: 4rem;
+    }
+    
+    .support-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Medium screens */
+@media (max-width: 768px) {
+    header {
+        padding: 3rem 1rem 2rem;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+    
+    .support-intro,
+    .ad-section {
+        padding: 0 1rem;
+    }
+    
+    .support-intro h2,
+    .ad-section h2 {
+        font-size: 2rem;
+    }
+    
+    .support-list {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .support-list li {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    .ad-container {
+        padding: 2rem 1rem;
+    }
+    
+    .ad-placeholder {
+        padding: 1.5rem;
+    }
+    
+    .ad-placeholder p {
+        font-size: 1rem;
+    }
+    
+    .thank-you-message {
+        padding: 1.5rem;
+    }
+    
+    .thank-you-message h3 {
+        font-size: 1.5rem;
+    }
+    
+    .thank-you-message p {
+        font-size: 1rem;
+    }
+    
+    .social-links {
+        gap: 1rem;
+    }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    header p {
+        font-size: 0.9rem;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .support-intro h2,
+    .ad-section h2 {
+        font-size: 1.8rem;
+    }
+    
+    .support-list li {
+        font-size: 0.9rem;
+    }
+    
+    .ad-placeholder p {
+        font-size: 0.9rem;
+    }
+    
+    .thank-you-message h3 {
+        font-size: 1.3rem;
+    }
+    
+    .thank-you-message p {
+        font-size: 0.9rem;
+    }
+    
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .social-icon {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+    
+    .social-name {
+        margin-top: 0;
+    }
+}
+
+/* Dark mode adjustments */
+body.dark-mode .ad-placeholder {
+    background: rgba(76, 175, 80, 0.1);
+}
+
+body.dark-mode .support-list li {
+    background: var(--bg-dark);
+}
+
+body.dark-mode .ad-container {
+    background: var(--bg-dark);
+}
+
+body.dark-mode .main-nav {
+    background: var(--bg-dark);
+}
+
+body.dark-mode footer {
+    background: var(--bg-dark);
+}
+
